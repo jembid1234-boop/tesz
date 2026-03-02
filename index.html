@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>System Locked</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        color: red;
+        font-family: "Courier New", monospace;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        margin-top: 10%;
+    }
+
+    h1 {
+        font-size: 50px;
+        text-shadow: 0 0 20px red;
+        animation: glitch 1s infinite;
+    }
+
+    @keyframes glitch {
+        0% { text-shadow: 2px 2px red; }
+        25% { text-shadow: -2px -2px darkred; }
+        50% { text-shadow: 2px -2px crimson; }
+        75% { text-shadow: -2px 2px red; }
+        100% { text-shadow: 2px 2px darkred; }
+    }
+
+    .warning {
+        font-size: 20px;
+        margin: 20px;
+        color: white;
+    }
+
+    #countdown {
+        font-size: 40px;
+        margin-top: 20px;
+        color: yellow;
+    }
+
+    button {
+        margin-top: 40px;
+        padding: 10px 20px;
+        font-size: 18px;
+        background: red;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: darkred;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚠ FILE ANDA TERKUNCI ⚠</h1>
+    <div class="warning">
+        Semua data telah dienkripsi.<br>
+        Sistem akan menghapus file dalam:
+    </div>
+    <div id="countdown">05:00</div>
+
+    <button onclick="revealPrank()">Bayar Sekarang</button>
+
+    <div id="reveal" class="hidden">
+        <h2 style="color:lime;">MAMPUS KAU AJG</h2>
+        <p style="color:white;">Tidak ada file yang disentuh.</p>
+    </div>
+</div>
+
+<script>
+let time = 300; // 5 menit
+
+function updateCountdown() {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+    document.getElementById("countdown").innerText = minutes + ":" + seconds;
+
+    if (time > 0) {
+        time--;
+        setTimeout(updateCountdown, 1000);
+    } else {
+        document.getElementById("countdown").innerText = "WAKTU HABIS!";
+    }
+}
+
+function revealPrank() {
+    document.getElementById("reveal").classList.remove("hidden");
+}
+
+updateCountdown();
+</script>
+
+</body>
+</html>
